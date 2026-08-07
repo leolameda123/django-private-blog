@@ -12,3 +12,10 @@ def create_post(data, author):
 
 def get_all_posts():
     return Post.objects.all()
+
+def get_post_by_id(post_id):
+    try:
+        return Post.objects.get(id=post_id)
+    except Post.DoesNotExist:
+        raise ValueError("Post not found")
+
