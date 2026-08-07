@@ -10,7 +10,7 @@ def jwt_required(view_function):
     @wraps(view_function)
     def wrapper(request, *args, **kwargs):
 
-        auth_header = request.header.get("Authorization")
+        auth_header = request.headers.get("Authorization")
 
         if not auth_header:
             return Response(

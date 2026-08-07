@@ -13,7 +13,7 @@ from .services import *
 @jwt_required
 def create_post_view(request):
 
-    serializer = PostSerializer(data=request.data)
+    serializer = CreatePostSerializer(data=request.data)
 
     if not serializer.is_valid():
         return Response(
@@ -28,7 +28,7 @@ def create_post_view(request):
 
     return Response(
         PostSerializer(post).data,
-        status=status.http_201_CREATED
+        status=status.HTTP_201_CREATED
     )
 
 @api_view(["GET"])
@@ -67,3 +67,14 @@ def update_post_view(request, post_id):
         response_serializer.data,
         status=status.HTTP_200_OK
     )
+
+@api_view(["DELETE"])
+@jwt_required
+@author_required
+def delete_post_view(request, post_id):
+    delete_post(request.post)
+
+    return Response(
+        status=status.HTTP_204_NO_CONTENT
+    )
+

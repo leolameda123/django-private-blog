@@ -28,3 +28,5 @@ def update_post(post, data):
 
     return post
 
+def delete_post(post):
+    post.delete()
