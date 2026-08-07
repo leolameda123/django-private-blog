@@ -4,8 +4,10 @@ from rest_framework import status
 
 from users.decorators import jwt_required
 
-from .serializers import PostSerializer
-from .services import create_post, get_all_posts
+from .authorization import author_required
+
+from .serializers import *
+from .services import *
 
 @api_view(["POST"])
 @jwt_required
@@ -30,7 +32,7 @@ def create_post_view(request):
     )
 
 @api_view(["GET"])
-def get_posts(request):
+def get_posts_view(request):
 
     posts = get_all_posts()
 
@@ -40,3 +42,28 @@ def get_posts(request):
     )
 
     return Response(serializer.data)
+
+@api_view(["PUT"])
+@jwt_required
+@author_required
+def update_post_view(request, post_id):
+
+    serializer = UpdatePostSerializer(
+        data=request.data
+    )
+
+    serializer.is_valid(
+        raise_exception=True
+    )
+
+    post = update_post(
+        request.post,
+        serializer.validated_data
+    )
+
+    response_serializer = PostSerializer(post)
+
+    return Response(
+        response_serializer.data,
+        status=status.HTTP_200_OK
+    )

@@ -19,3 +19,12 @@ def get_post_by_id(post_id):
     except Post.DoesNotExist:
         raise ValueError("Post not found")
 
+def update_post(post, data):
+
+    post.title = data["title"]
+    post.content = data["content"]
+
+    post.save()
+
+    return post
+
