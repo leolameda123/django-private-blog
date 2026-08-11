@@ -32,6 +32,7 @@ def create_post_view(request):
     )
 
 @api_view(["GET"])
+@jwt_required
 def get_posts_view(request):
 
     posts = get_all_posts()
@@ -42,6 +43,25 @@ def get_posts_view(request):
     )
 
     return Response(serializer.data)
+
+@api_view(["GET"])
+@jwt_required
+def get_post_view(request, post_id):
+    try:
+        post = get_post_by_id(post_id)
+
+    except ValueError as e:
+        return Response(
+            {"error": str(e)},
+            status=status.HTTP_404_NOT_FOUND
+        )
+
+    serializer = PostSerializer(post)
+
+    return Response(
+        serializer.data,
+        status=status.HTTP_200_OK
+    )
 
 @api_view(["PUT"])
 @jwt_required
