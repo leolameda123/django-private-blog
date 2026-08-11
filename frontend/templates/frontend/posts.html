@@ -1,0 +1,20 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+    <head>
+        <title>Private Blog</title>
+    </head>
+
+    <body>
+        <h1>Private Blog</h1>
+        <button id="logout-button">
+            Logout
+        </button>
+        <h2>Posts</h2>
+        <div id="posts-container"></div>
+        <p id="error-message"></p>
+        <script src="{% static 'frontend/js/posts.js' %}"></script>
+    </body>
+
+</html>

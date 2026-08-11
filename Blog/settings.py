@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     'myblog',
     'users',
     'rest_framework',
+    'frontend',
 ]
 
 MIDDLEWARE = [
