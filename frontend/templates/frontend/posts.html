@@ -1,20 +1,81 @@
 {% load static %}
+
 <!DOCTYPE html>
 <html>
 
-    <head>
-        <title>Private Blog</title>
-    </head>
+<head>
 
-    <body>
-        <h1>Private Blog</h1>
-        <button id="logout-button">
-            Logout
-        </button>
-        <h2>Posts</h2>
-        <div id="posts-container"></div>
-        <p id="error-message"></p>
-        <script src="{% static 'frontend/js/posts.js' %}"></script>
-    </body>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Private Blog</title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'frontend/css/styles.css' %}"
+    >
+
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <div class="container navbar-content">
+
+            <h1 class="site-title">
+                Private Blog
+            </h1>
+
+            <button
+                id="logout-button"
+                class="button logout-button"
+            >
+                Logout
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <main class="posts-page">
+
+        <div class="container">
+
+            <div class="posts-header">
+
+                <h2>Posts</h2>
+
+                <a
+                    href="/blog/create/"
+                    class="button"
+                >
+                    Create Post
+                </a>
+
+            </div>
+
+
+            <div id="posts-container" class="posts-container">
+            </div>
+
+
+            <p id="error-message"></p>
+
+        </div>
+
+    </main>
+
+
+    <script
+        src="{% static 'frontend/js/posts.js' %}"
+    ></script>
+
+</body>
 
 </html>

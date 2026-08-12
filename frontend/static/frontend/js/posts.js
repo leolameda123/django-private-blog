@@ -48,10 +48,11 @@ function displayPosts(posts) {
 
         const postElement = document.createElement("div");
 
+        postElement.classList.add("post-card");
+
         postElement.innerHTML = `
             <h3>${post.title}</h3>
             <p>${post.content}</p>
-            <hr>
         `;
 
         postsContainer.appendChild(postElement);
