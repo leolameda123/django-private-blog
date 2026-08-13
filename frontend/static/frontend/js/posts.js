@@ -46,24 +46,54 @@ function displayPosts(posts) {
 
     posts.forEach(function(post) {
 
-        const postElement = document.createElement("div");
+        const postElement = document.createElement("a");
 
         postElement.classList.add("post-card");
 
-        postElement.innerHTML = `
-            <h3>${post.title}</h3>
-            <p>${post.content}</p>
-        `;
+        postElement.href = `/blog/posts/${post.id}/`;
+
+
+        const title = document.createElement("h3");
+        title.textContent = post.title;
+
+
+        const content = document.createElement("p");
+
+        const preview = createPreview(post.content);
+
+        content.textContent = preview;
+
+
+        const readMore = document.createElement("span");
+
+        readMore.classList.add("read-more");
+        readMore.textContent = "Read more →";
+
+
+        postElement.appendChild(title);
+        postElement.appendChild(content);
+        postElement.appendChild(readMore);
+
 
         postsContainer.appendChild(postElement);
+
     });
 }
 
+function createPreview(content, maxLength = 150) {
+
+    if (content.length <= maxLength) {
+        return content;
+    }
+
+    return content.substring(0, maxLength) + "...";
+}
 
 logoutButton.addEventListener("click", function() {
 
     localStorage.removeItem("access_token");
-
+    localStorage.removeItem("user");
+    
     window.location.href = "/";
 
 });

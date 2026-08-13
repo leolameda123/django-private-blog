@@ -37,6 +37,11 @@ form.addEventListener("submit", async function(event) {
             data.access_token
         );
 
+        localStorage.setItem(
+            "user",
+            JSON.stringify(data.user)
+        );
+
         window.location.href = "/blog/";
 
     } catch (error) {

@@ -8,3 +8,21 @@ def posts_page(request):
         request,
         "frontend/posts.html"
     )
+
+def create_post_page(request):
+    return render(
+        request,
+        "frontend/create_post.html"
+    )
+
+def post_detail_page(request, post_id):
+    return render(
+        request,
+        "frontend/post_detail.html"
+    )
+
+def update_post_page(request, post_id):
+    return render(
+        request,
+        "frontend/update_post.html"
+    )

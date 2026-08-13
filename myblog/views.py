@@ -97,4 +97,3 @@ def delete_post_view(request, post_id):
     return Response(
         status=status.HTTP_204_NO_CONTENT
     )
-
