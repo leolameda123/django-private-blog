@@ -1,0 +1,77 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Post - Private Blog</title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'frontend/css/styles.css' %}"
+    >
+
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <div class="container page-navbar-content">
+
+            <h1 class="site-title">
+                Private Blog
+            </h1>
+
+            <a
+                href="/blog/"
+                class="button"
+            >
+                Back to Posts
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <main class="posts-page">
+
+        <div class="container">
+
+            <article
+                id="post-container"
+                class="post-detail"
+            >
+                <!-- Post will be inserted here -->
+            </article>
+
+            <div
+                id="post-actions"
+                class="post-actions"
+            >
+                <!-- Buttons will be inserted here -->
+            </div>
+
+            <p id="error-message"></p>
+
+        </div>
+
+    </main>
+
+
+    <script
+        src="{% static 'frontend/js/post_detail.js' %}"
+    ></script>
+
+</body>
+
+</html>
