@@ -9,6 +9,12 @@ def posts_page(request):
         "frontend/posts.html"
     )
 
+def register_page(request):
+    return render(
+        request,
+        "frontend/register.html"
+    )
+
 def create_post_page(request):
     return render(
         request,
