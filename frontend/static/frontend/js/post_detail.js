@@ -14,16 +14,7 @@ const pathParts = window.location.pathname.split("/");
 
 const postId = pathParts[3]
 
-if (!token) {
-
-    window.location.href = "/";
-
-} else {
-
-    getPost();
-
-}
-
+getPost();
 
 async function getPost() {
 

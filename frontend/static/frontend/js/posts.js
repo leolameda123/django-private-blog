@@ -7,10 +7,12 @@ async function getPosts() {
 
     const token = localStorage.getItem("access_token");
 
+    /*
     if (!token) {
         window.location.href = "/";
         return;
     }
+    */
 
     try {
 
@@ -89,8 +91,23 @@ function createPreview(content, maxLength = 150) {
     return content.substring(0, maxLength) + "...";
 }
 
-logoutButton.addEventListener("click", function() {
+logoutButton.addEventListener("click", async function() {
 
+    try {
+
+        await fetch(
+            "/api/users/logout/",
+            {
+                method: "POST"
+            }
+        );
+
+    } catch (error) {
+
+        console.error("Logout failed:", error);
+
+    }
+    
     localStorage.removeItem("access_token");
     localStorage.removeItem("user");
     

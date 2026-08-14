@@ -48,7 +48,7 @@ def login(request):
 
         token = generate_token(user)    
 
-        return Response(
+        response = Response(
             {
                 "access_token":token,
                 "user": {
@@ -59,9 +59,30 @@ def login(request):
             status=status.HTTP_200_OK
         )
 
+        response.set_cookie(
+            key="access_token",
+            value=token,
+            httponly=True,
+            samesite="Lax",
+        )
+
+        return response
+
     except ValueError as e:
         return Response({
             "error": str(e)
         },
         status= status.HTTP_401_UNAUTHORIZED
         )
+
+
+@api_view(["POST"])
+def logout(request):
+    response = Response(
+        {"message": "Logged out successfully"},
+        status=status.HTTP_200_OK
+    )
+
+    response.delete_cookie("access_token")
+
+    return response

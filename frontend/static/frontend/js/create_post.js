@@ -8,11 +8,12 @@ form.addEventListener("submit", async function(event) {
 
     const token = localStorage.getItem("access_token");
 
+    /* this is beign reinforced under django views
     if (!token) {
         window.location.href = "/";
         return;
     }
-
+    */
 
     const title = document.getElementById("title").value;
     const content = document.getElementById("content").value;
