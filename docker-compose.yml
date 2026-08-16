@@ -1,0 +1,25 @@
+services:
+  web:
+    build: .
+    container_name: django-blog
+    env_file:
+      - .env
+    expose:
+      - "8000"
+    volumes:
+      - static_volume:/app/staticfiles
+
+  nginx:
+    image: nginx:latest
+    container_name: django-nginx
+    ports:
+      - "8000:80"
+      - "8443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./nginx/ssl:/etc/nginx/ssl:ro
+      - static_volume:/app/staticfiles
+    depends_on:
+      - web
+volumes:
+  static_volume:

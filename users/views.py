@@ -64,6 +64,7 @@ def login(request):
             value=token,
             httponly=True,
             samesite="Lax",
+            secure=True,
         )
 
         return response
